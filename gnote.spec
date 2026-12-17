@@ -1,12 +1,12 @@
 Summary:	Note-taking application
 Summary(pl.UTF-8):	Aplikacja do zbierania notatek
 Name:		gnote
-Version:	50.2
+Version:	51.0
 Release:	1
 License:	GPL v3+
 Group:		X11/Applications
-Source0:	https://download.gnome.org/sources/gnote/50/%{name}-%{version}.tar.xz
-# Source0-md5:	23f384396343e50a5c9466b6461d305e
+Source0:	https://download.gnome.org/sources/gnote/51/%{name}-%{version}.tar.xz
+# Source0-md5:	ef428a231ed7223c0d62555f4f16093a
 URL:		https://wiki.gnome.org/Apps/Gnote
 BuildRequires:	desktop-file-utils
 BuildRequires:	docbook-dtd412-xml
@@ -14,7 +14,7 @@ BuildRequires:	gettext-tools
 BuildRequires:	glib2-devel >= 1:2.74
 BuildRequires:	glibmm2.68-devel >= 2.74
 BuildRequires:	gtkmm4-devel >= 4.10.0
-BuildRequires:	libadwaita-devel
+BuildRequires:	libadwaita-devel >= 1.6.1
 BuildRequires:	libsecret-devel >= 0.8
 BuildRequires:	libstdc++-devel >= 6:7
 BuildRequires:	libuuid-devel
@@ -33,14 +33,15 @@ Requires(post,postun):	/sbin/ldconfig
 Requires(post,postun):	glib2 >= 1:2.74
 Requires(post,postun):	gtk-update-icon-cache
 Requires(post,postun):	hicolor-icon-theme
-Requires:	glib2 >= 1:2.74
-Requires:	glibmm2.68 >= 2.74
-Requires:	gtkmm4 >= 4.10.0
+Requires:	glib2%{?_isa} >= 1:2.74
+Requires:	glibmm2.68%{?_isa} >= 2.74
+Requires:	gtkmm4%{?_isa} >= 4.10.0
 Requires:	hicolor-icon-theme
-Requires:	libsecret >= 0.8
+Requires:	libadwaita%{?_isa} >= 1.6.1
+Requires:	libsecret%{?_isa} >= 0.8
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
-%define		abi_ver		50
+%define		abi_ver		51
 
 %description
 Gnote is a desktop note-taking application which is simple and easy to
